@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "Alice Bernardi Gottardello",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 105.6, "left": 235.24, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 134.7, "left": 42.6, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 57.3,
+      "left": 397.7,
+      "rotate": 90,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:15", "dht1:SDA", "green", [ "v0", "h24.04", "v57.6", "h-220.8" ] ],
+    [ "esp:GND.1", "dht1:GND", "black", [ "h0" ] ],
+    [ "esp:GND.2", "ldr1:GND", "black", [ "v0", "h19.2", "v124.8", "h57.6" ] ],
+    [
+      "esp:32",
+      "ldr1:AO",
+      "green",
+      [ "h-28.65", "v-134.4", "h192", "v163.2", "h67.2", "v-19.2" ]
+    ],
+    [ "esp:3V3", "ldr1:VCC", "red", [ "h-19.05", "v-48", "h163.2", "v153.6", "h115.2" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v19.2", "h96", "v9.6" ] ]
+  ],
+  "dependencies": {}
+}
