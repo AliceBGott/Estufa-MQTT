@@ -1,4 +1,5 @@
 Lista de bibliotecas utilizadas:
 - PubSubClient
 - Wifi
-- DHT Sensor
+- DHT_U
+- math
