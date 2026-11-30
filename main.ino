@@ -10,11 +10,11 @@ const int DHT_PIN = 15;
 //porta LDR (luz)
 const int LDR_PIN = 32;
 
-const float deltaTemp = 2.0; //dif de 2°C para envio de mensagem MQTT
-const float deltaHum = 3.0; //dif de 3% para envio de mensagem MQTT
+const float deltaTemp = 2.0; //dif de 2°C 
+const float deltaHum = 3.0; //dif de 3% 
 
 //credenciais da rede virtual Wokwi
-//para hardware real, substitua pelos dados da sua rede Wi-Fi
+//para hardware real, substitua pelos dados do wifi
 const char* ssid = "Wokwi-GUEST";
 const char* password = "";
 
@@ -23,9 +23,9 @@ const char* password = "";
 const char* mqtt_server = "broker.hivemq.com";
 const int mqtt_port = 1883;
 
-// publisher subscriber 
+//publisher subscriber 
 const char* pub_topic = "wokwi_demo_9876/esp32/out";
-const char* sub_topic = "wokwi_demo_9876/esp32/in";
+//esp só recebe dados, não precisa subtopic
 
 //objetos globais
 WiFiClient espClient;
@@ -61,9 +61,6 @@ void reconnect() {
 
     if (client.connect(clientId.c_str())) {
       Serial.println("MQTT conectado");
-      client.subscribe(sub_topic);
-      Serial.print("Topic Subscribed: ");
-      Serial.println(sub_topic);
     } else {
       Serial.print("failed, rc=");
       Serial.print(client.state());
@@ -73,16 +70,8 @@ void reconnect() {
   }
 }
 
-//callback
-void callback(char* topic, byte* payload, unsigned int length) {
-  Serial.print("Recebido em [");
-  Serial.print(topic);
-  Serial.print("]: ");
-  for (unsigned int i = 0; i < length; i++) {
-    Serial.print((char)payload[i]);
-  }
-  Serial.println();
-}
+//esp só recebe dados, não envia, então não precisa de callback
+
 
 void setup() {
   Serial.begin(115200);
@@ -95,7 +84,6 @@ void setup() {
   setup_wifi();
 
   client.setServer(mqtt_server, mqtt_port);
-  client.setCallback(callback);
 }
 
 void loop() {
