@@ -98,6 +98,7 @@ void loop() {
     float temp = data.temperature;
     float hum  = data.humidity;
 
+
     //leitura da luminosidade do LDR
     int ldrRaw = analogRead(LDR_PIN);
 
@@ -118,5 +119,7 @@ void loop() {
         }
     }else {
         Serial.println("Sem alteracao significativa em temperatura ou umidade: envio ignorado.");
+    
+    delay(5000); 
   }
 }

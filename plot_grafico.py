@@ -32,7 +32,7 @@ def on_message(client, userdata, msg):
 client = paho.Client()
 client.on_subscribe = on_subscribe
 client.on_message = on_message
-client.connect('broker.mqttdashboard.com', 1883, keepalive=60)
-client.subscribe('encyclopedia/#', qos=1)
+client.connect('broker.hivemq.com', 1883, keepalive=60)
+client.subscribe(TOPIC_ESP32, qos=1)
 
 client.loop_forever()
